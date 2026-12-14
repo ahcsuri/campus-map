@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhody Routes · URI Kingston</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m6 13 1-4 5-2 4 5 4 1M12 8l-2 7-4 6m5-8 4 3 2 6"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 19V9m6 10V4m6 15v-6m5 6V7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="switch" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="closepath" viewBox="0 0 24 24"><path d="M3 7h18v8H3zM6 15v5m12-5v5M4 14l6-7m0 8 7-8m-1 8 5-6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#155bea"/>
+      <path d="M10 26h12a4 4 0 0 0 0-8h-8a4 4 0 0 1 0-8h12" stroke="white" fill="none" stroke-width="2.7"/>
+      <circle cx="10" cy="26" r="3.5" fill="#b1edff"/><circle cx="26" cy="10" r="3.5" fill="white"/></svg>Rhody Routes</div>
+    <span class="campus"><svg><use href="#pin"/></svg>URI Kingston</span>
+    <nav aria-label="View">
+      <button id="planTab" aria-pressed="true"><svg><use href="#walk"/></svg>Route planner</button>
+      <button id="labTab" aria-pressed="false"><svg><use href="#chart"/></svg>Algorithm lab</button>
+    </nav>
+  </header>
+  <main>
+    <aside>
+      <section id="plan">
+        <h1>Plan your walk</h1>
+        <div class="ends">
+          <label><span class="badge">A</span><span>From<select id="start" aria-label="From"></select></span><svg><use href="#down"/></svg></label>
+          <button id="swap" title="Swap locations" aria-label="Swap locations"><svg><use href="#switch"/></svg></button>
+          <label><span class="badge b">B</span><span>To<select id="goal" aria-label="To"></select></span><svg><use href="#down"/></svg></label>
+        </div>
+        <div class="options">
+          <label><input id="stairs" type="checkbox">Avoid stairs</label>
+          <button id="closures" aria-pressed="false"><svg><use href="#closepath"/></svg>Close paths</button>
+        </div>
+        <button hidden id="reset"></button>
+        <div id="summary" aria-live="polite">Calculating…</div>
+        <div id="stepsPanel">
+          <h2>Along the way</h2>
+          <ol id="steps"></ol>
+        </div>
+        <button id="compare">Compare algorithms<svg><use href="#arrow"/></svg></button>
+        <p class="note">Student demo · Entrances and walking times are approximate. Stair filtering uses mapped steps only. Closures are simulated.</p>
+      </section>
+      <section id="lab" hidden>
+        <h1>Inside Dijkstra’s search</h1>
+        <p id="pair"></p>
+        <div class="metrics" id="metrics"></div>
+        <h2>Replay the search</h2>
+        <p id="counts"></p>
+        <div class="playback"><button id="play">Play</button><input id="progress" type="range" min="0" value="0" aria-label="Settled vertices"></div>
+        <p>Each dot marks a settled vertex.</p>
+      </section>
+    </aside>
+    <div id="map">
+      <canvas aria-label="Interactive walking map of URI's Kingston campus. Use From and To for keyboard route selection."></canvas>
+      <div id="editHint" hidden>Click a walkway to close or reopen it. <button id="done">Done</button></div>
+      <div id="popup" hidden><strong></strong><div><button id="from">Start here</button><button id="to">End here</button></div></div>
+      <div class="north" aria-label="North is up">N<svg viewBox="0 0 18 19"><path d="M9 0 17 19 9 15 1 19Z" fill="currentColor"/><path d="M9 0v15l8 4Z" fill="#91a3bc"/></svg></div>
+      <div class="zoom">
+        <button id="fitRoute" title="Fit route" aria-label="Fit route"><svg><use href="#fit"/></svg></button>
+        <div><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button></div>
+      </div>
+      <div id="scale"></div>
+      <a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    </div>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
