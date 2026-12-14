@@ -30,6 +30,7 @@ PLACES = {
 }
 
 
+# Use the OpenStreetMap tags to pick a background layer.
 def layer(tags):
     if tags.get("building"):
         return "building"
@@ -51,6 +52,7 @@ def layer(tags):
         return "plaza"
 
 
+# Find the largest group of vertices that can all reach each other.
 def largest_component(adj):
     remaining = set(adj)
     best = set()
@@ -68,6 +70,7 @@ def largest_component(adj):
     return best
 
 
+# Split the raw map into a walking graph and shapes for the background.
 def convert(elements):
     # Local planar approximation in meters. North is up, as on the screen.
     xy = {e["id"]: ((e["lon"] + 71.54) * 83320, (41.495 - e["lat"]) * 111195)
@@ -77,6 +80,7 @@ def convert(elements):
     segments = {}
     adj = defaultdict(set)
 
+    # Only include walkways in the campus area.
     def inside(node):
         x, y = xy[node]
         return 80 < x < 1500 and 300 < y < 1340

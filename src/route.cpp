@@ -6,6 +6,7 @@
 
 using Clock = std::chrono::steady_clock;
 
+// Write the vertex IDs as a JSON array for the server.
 void printArray(const std::vector<int>& values) {
     std::cout << '[';
     for (size_t i = 0; i < values.size(); ++i) {

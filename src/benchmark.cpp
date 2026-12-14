@@ -18,6 +18,7 @@ Graph makeGrid(int side) {
     return graph;
 }
 
+// Compare median search times between opposite corners of each grid.
 int main() {
     std::cout << "vertices,edges,scan_us,heap_us\n";
     for (int side : {8, 16, 24, 32, 40, 48, 56, 64}) {

@@ -20,6 +20,7 @@ FILES = {
 }
 
 
+# Look for the compiled program in either build folder.
 def executable(name):
     binary = name + (".exe" if os.name == "nt" else "")
     for folder in ["build", "build/Release"]:
@@ -29,6 +30,7 @@ def executable(name):
     raise FileNotFoundError("Build the C++ project first. See README.md.")
 
 
+# Filter the walkways once so both C++ searches get the same graph.
 def route(start, goal, avoid_steps=False, closed=()):
     if start not in PLACES or goal not in PLACES:
         raise ValueError("Unknown campus location")
@@ -52,6 +54,7 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(content)
 
+    # Serve a map file or handle a request for directions.
     def do_GET(self):
         url = urlsplit(self.path)
         if url.path in FILES:

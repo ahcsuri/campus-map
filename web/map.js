@@ -10,6 +10,7 @@ const line = points => {
   return shape;
 };
 
+// Build the map shapes once so we can reuse them when panning or zooming.
 export function campusMap(data, layers, state, changeClosure, choose) {
   const { points, edges, places } = data;
   const paths = {};
@@ -26,10 +27,12 @@ export function campusMap(data, layers, state, changeClosure, choose) {
   }
 
   let w, h, cx, cy, scale, drag;
+  // Convert campus coordinates in meters to pixels on the canvas.
   const screen = ([x,y]) => [w/2 + (x-cx)*scale, h/2 + (y-cy)*scale];
   const popup = el('popup');
   let labels = [];
 
+  // Keep both endpoints in view even before we have a route.
   function fit() {
     const vertices = state.route?.path.length ? state.route.path : [state.start, state.goal];
     const x = vertices.map(v => points[v][0]), y = vertices.map(v => points[v][1]);
@@ -48,6 +51,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
     fit();
   }
 
+  // Draw all the shapes in one background layer.
   function paint(kind, fill, stroke, width) {
     const shape = paths[kind];
     if (!shape) return;
@@ -153,6 +157,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
     el('scale').textContent = meters + ' m';
   }
 
+  // Put the pin on the walkway where the route starts or ends.
   function marker(place, letter, color) {
     const [x,y] = screen(points[place.vertex]);
     const side = letter === 'B' ? -1 : 1;
@@ -190,6 +195,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
                  b:Math.max(my+20,top+28),place});
   }
 
+  // Skip names that would overlap another label or go off screen.
   function label(place) {
     const [px,py] = screen(place.center);
     const quad = place.name === 'The Quad';
@@ -207,6 +213,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
     ctx.fillText(place.name,px,py+4);
   }
 
+  // Pick the closest walkway within 13 pixels of the click.
   function nearestEdge(x,y) {
     let best = 13, index = -1;
     edges.forEach(([a,b],i) => {
@@ -219,6 +226,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
     return index;
   }
 
+  // Check which label is under the pointer.
   const hit = (x,y) => labels.find(l => x>=l.x && x<=l.r && y>=l.y && y<=l.b);
   canvas.onpointerdown = e => {
     popup.hidden = true;
@@ -256,6 +264,7 @@ export function campusMap(data, layers, state, changeClosure, choose) {
     el('to').onclick = () => choose('goal',place.vertex);
   };
 
+  // Keep the spot under the cursor in place while zooming.
   function zoom(multiplier, x=w/2, y=h/2) {
     const next = limit(scale*multiplier,.16,8);
     cx += (x-w/2)*(1/scale-1/next);

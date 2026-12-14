@@ -20,6 +20,7 @@ for (const id of ['start','goal']) {
   }
   el(id).onchange = () => choose(id,Number(el(id).value));
 }
+// Map clicks and dropdowns use the same code to set either endpoint.
 function choose(id, vertex) {
   state[id] = vertex;
   if (state.lab) view(false);
@@ -34,6 +35,7 @@ el('stairs').onchange = () => {
   state.avoid = el('stairs').checked;
   calculate();
 };
+// In edit mode, clicking a walkway closes or reopens it.
 function edit(on) {
   state.edit = on;
   el('closures').setAttribute('aria-pressed',on);
@@ -53,6 +55,7 @@ el('reset').onclick = () => {
   calculate();
 };
 
+// Request a route and ignore older replies if the selections change.
 async function calculate(fit=true) {
   const current = ++request;
   pause();
@@ -121,6 +124,7 @@ function itinerary(path) {
     if (closest <= 47 && cm > 5500 && total.at(-1)-cm > 5500) nearby.push({p,cm});
   }
   el('steps').replaceChildren();
+  // Each distance is measured from the start of the walk.
   function row(name, cm, letter) {
     const li = document.createElement('li');
     const dot = document.createElement(letter ? 'span' : 'i');
@@ -141,6 +145,7 @@ function itinerary(path) {
   if (path.length > 1) row(place(state.goal).name,total.at(-1),'B');
 }
 
+// Show both search times and set up the replay slider.
 function fillLab(r) {
   text('pair',place(state.start).name + ' → ' + place(state.goal).name);
   const time = us => us < 1000 ? us.toFixed(1) + ' µs' : (us/1000).toFixed(2) + ' ms';
@@ -152,6 +157,7 @@ function fillLab(r) {
   progress(r.settled.length);
 }
 
+// Switch between planning a walk and comparing the searches.
 function view(lab) {
   pause();
   state.lab = lab;
@@ -166,6 +172,7 @@ function view(lab) {
 el('compare').onclick = el('labTab').onclick = () => view(true);
 el('planTab').onclick = () => view(false);
 
+// Replay the search up to the first n settled vertices.
 function progress(n) {
   state.count = n;
   el('progress').value = n;
