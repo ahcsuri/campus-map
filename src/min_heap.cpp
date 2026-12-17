@@ -7,19 +7,52 @@ MinHeap::MinHeap(int /*vertices*/) {
 }
 
 bool MinHeap::empty() const {
-    throw std::logic_error("TODO: empty");
+    if (heap.size() == 0) {
+        return true;
+    } else {
+        return false;
+    }
 }
 
 int MinHeap::size() const {
-    throw std::logic_error("TODO: size");
+    return heap.size();
 }
 
 // If the vertex is already in the heap, only keep the shorter distance.
-void MinHeap::insertOrDecrease(int /*vertex*/, long long /*distance*/) {
-    throw std::logic_error("TODO: insertOrDecrease");
+void MinHeap::insertOrDecrease(int vertex, long long distance) {
+    // Search for the vertex in the heap
+    for (int i = 0; i < heap.size(); i++) {
+
+        if (heap[i].vertex == vertex) {
+
+
+            if (distance < heap[i].distance) {
+                heap[i].distance = distance;
+
+                heapifyUp(i);
+            }
+
+            return;
+        }
+    }
+
+    Node node;
+    node.vertex = vertex;
+    node.distance = distance;
+
+    insert(node);
 }
 
 // Remove the closest vertex and return its ID.
 int MinHeap::extractMin() {
-    throw std::logic_error("TODO: extractMin");
+    int minimum = heap[0].vertex;
+
+    heap[0] = heap.back();
+    heap.pop_back();
+
+    if (!heap.empty()) {
+        heapifyDown(0);
+    }
+
+    return minimum;
 }
