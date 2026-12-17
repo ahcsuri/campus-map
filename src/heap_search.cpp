@@ -2,6 +2,7 @@
 #include "dijkstra.hpp"
 #include "min_heap.hpp"
 #include <stdexcept>
+#include <vector>
 #include <limits>
 #include <algorithm>
 
@@ -15,17 +16,17 @@ Result heapDijkstra(const Graph& graph, int start, int goal) {
 
     Result result;
 
-    vector<long long> distance(n, numeric_limits<long long>::max());
-    vector<int> previous(n, -1);
-    vector<bool> visited(n, false);
+    std::vector<long long> distance(n, std::numeric_limits<long long>::max());
+    std::vector<int> previous(n, -1);
+    std::vector<bool> visited(n, false);
 
-    MinHeap heap;
+    MinHeap heap(n);
 
     distance[start] = 0;
     heap.insertOrDecrease(start, 0);
     result.heapUpdates++;
 
-    while (!heap.isEmpty()) {
+    while (!heap.empty()) {
         int current = heap.extractMin();
 
         if (visited[current]) {
@@ -59,7 +60,7 @@ Result heapDijkstra(const Graph& graph, int start, int goal) {
         }
     }
 
-    if (distance[goal] == numeric_limits<long long>::max()) {
+    if (distance[goal] == std::numeric_limits<long long>::max()) {
         return result;
     }
 

@@ -1,8 +1,22 @@
 #pragma once
+#include <vector>
 
 class MinHeap {
 private:
-    // Task 2. Choose your data members and helper methods.
+    struct Node {
+        int vertex;
+        long long distance;
+    };
+
+    std::vector<Node> heap;
+    std::vector<int> position;
+
+    bool smaller(const Node& a, const Node& b) const;
+
+    void heapifyUp(int index);
+    void heapifyDown(int index);
+
+    void swapNodes(int a, int b);
 
 public:
     explicit MinHeap(int vertices);

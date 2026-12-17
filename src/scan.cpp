@@ -1,5 +1,8 @@
 #include "dijkstra.hpp"
 #include <stdexcept>
+#include <vector>
+#include <limits>
+#include <algorithm>
 
 // Task 1. Find the shortest walk using a full vertex scan.
 Result scanDijkstra(const Graph& graph, int start, int goal) {
@@ -11,9 +14,9 @@ Result scanDijkstra(const Graph& graph, int start, int goal) {
 
     Result result;
 
-    vector<long long> distance(n, numeric_limits<long long>::max());
-    vector<int> previous(n, -1);
-    vector<bool> visited(n, false);
+    std::vector<long long> distance(n, std::numeric_limits<long long>::max());
+    std::vector<int> previous(n, -1);
+    std::vector<bool> visited(n, false);
 
     distance[start] = 0;
 
@@ -25,7 +28,7 @@ Result scanDijkstra(const Graph& graph, int start, int goal) {
             result.scanVisits++;
 
             if (!visited[i] &&
-                distance[i] != numeric_limits<long long>::max() &&
+                distance[i] != std::numeric_limits<long long>::max() &&
                 (current == -1 || distance[i] < distance[current])) {
                 current = i;
             }
@@ -58,7 +61,7 @@ Result scanDijkstra(const Graph& graph, int start, int goal) {
     }
 
     // Goal is unreachable.
-    if (distance[goal] == numeric_limits<long long>::max()) {
+    if (distance[goal] == std::numeric_limits<long long>::max()) {
         return result;
     }
 
