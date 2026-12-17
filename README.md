@@ -4,18 +4,17 @@ CSC 212 walking map for URI's Kingston campus. Run the commands from the project
 
 ## macOS
 
-Install [GNU G++](https://formulae.brew.sh/formula/gcc) and Python with `brew install gcc python` if needed.
+Install [GNU G++](https://formulae.brew.sh/formula/gcc) with `brew install gcc` if needed.
 
 ```sh
-mkdir -p build
-g++-16 -std=c++17 -O2 src/route.cpp src/dijkstra.cpp src/scan.cpp src/min_heap.cpp src/heap_search.cpp -o build/route
-python3 server.py --open
+g++-16 -std=c++17 -O2 src/*.cpp -o campus
+./campus --open
 ```
+
+If the map doesn't open, go to [localhost:8080](http://localhost:8080). Press Ctrl+C in Terminal to stop.
 
 ## Windows
 
-Install MinGW-w64 and Python 3, then double-click `start.cmd`. It compiles the router with `g++` and opens the map.
-
-The map opens in preview mode while routing is in progress.
+Install MinGW-w64, then double-click `start.cmd`. It builds the C++ server with `g++` and opens the map.
 
 [Map data and credits](data/README.md)

@@ -72,14 +72,6 @@ async function calculate(fit=true) {
     if (!response.ok) throw new Error('Route failed');
     const route = await response.json();
     if (current !== request) return;
-    if (route.pending) {
-      state.route = null;
-      el('stepsPanel').hidden = true;
-      text('summary','Map preview. Routing is still in progress.');
-      if (fit) map.fit();
-      else map.draw();
-      return;
-    }
     state.route = route;
     state.count = route.settled.length;
     el('stepsPanel').hidden = !route.path.length;

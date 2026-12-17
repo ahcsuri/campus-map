@@ -1,4 +1,6 @@
 /build/
+/campus
+/campus.exe
 /tmp/
 __pycache__/
 *.pyc
