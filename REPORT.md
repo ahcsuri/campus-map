@@ -51,17 +51,19 @@ The heap maintains priority ordering so the minimum can be retrieved efficiently
 
 ## 4. Implementation
 
-The project is implemented in C++.
+The routing algorithms and local server are implemented in C++. Students and visitors can select two locations on a map of URI's Kingston campus, close a walkway or choose to avoid stairs.
 
-The graph representation and shared shortest-path functionality are declared in `dijkstra.hpp` and implemented in the corresponding source files.
+The [Python import script](tools/import_osm.py) converts [OpenStreetMap data](data/README.md) into two files. The browser draws the background from `map.json`. The walking network in `campus.json` contains 2,117 vertices, 2,389 two-way walkway segments and 47 named locations. The application uses the saved files, so running the map does not require Python.
 
-The Scan Dijkstra implementation is contained in `scan.cpp`.
+The graph and the shared `shortestPath` function are declared in [dijkstra.hpp](src/dijkstra.hpp). The function calls either the scan in [scan.cpp](src/scan.cpp) or the heap search in [heap_search.cpp](src/heap_search.cpp). The custom MinHeap is implemented in `min_heap.hpp` and `min_heap.cpp`.
 
-The heap-based implementation is contained in `heap_search.cpp`.
-
-The custom MinHeap is implemented in `min_heap.hpp` and `min_heap.cpp`.
+When a user selects a route, [app.js](web/app.js) sends the endpoints and any restrictions to `/route`. The [C++ server](src/server.cpp) passes the request to [route.cpp](src/route.cpp), which leaves out closed walkways and any stairs the user wants to avoid. Both searches run on the same graph. The server returns the path, distance, order of settled vertices and timing results as JSON. JavaScript draws the path and lets the user replay the search.
 
 The application and benchmark have separate entry points so they can be compiled and run independently.
+
+### Testing
+
+All three [routing tests](tests/routing_tests.cpp) passed. The heap test checks that lowering a distance changes the minimum without adding a duplicate. The two search tests use a 500 cm direct path and a shorter path through a third vertex. Both searches returned the expected route, 0 → 1 → 2, and the correct distance of 300 cm. For each map request, the server also checks that both searches agree on the distance, path and order of settled vertices.
 
 ## 5. Baseline and Evaluation Plan
 
@@ -81,6 +83,8 @@ The purpose of the evaluation is to compare how the two implementations scale as
 
 ## 6. Experimental Results
 
+The [benchmark](benchmarks/benchmark.cpp) searches between opposite corners of each weighted square grid. It runs each method once to warm up, then times nine runs per method, alternating which one runs first. It checks that both distances agree and reports each method's median search time. The timer excludes grid construction and map drawing.
+
 | Vertices | Edges | Scan (µs) | MinHeap (µs) |
 |---:|---:|---:|---:|
 | 64 | 112 | 138.705 | 39.916 |
@@ -96,24 +100,27 @@ At 4,096 vertices, Scan Dijkstra required approximately 457 milliseconds, while 
 
 The MinHeap implementation was approximately 99 times faster in this benchmark.
 
+![Median search time on eight grid sizes. The MinHeap took less time than the scan at every size.](benchmarks/report-results.svg)
+
+*Figure 1. Median search time versus the number of vertices. Each step up the vertical axis represents a tenfold increase in time. This scale keeps both methods visible as the gap grows.*
+
 ## 7. Analysis
 
-The results show that the heap-based implementation performs significantly better as the graph increases in size.
+Let $n$ be the number of vertices. The campus graph and the test grids are sparse. For this analysis, the number of walkways grows at most linearly with $n$.
 
-Scan-based Dijkstra repeatedly searches through the vertices to find the next smallest tentative distance. This results in a time complexity of approximately O(V² + E).
+**Scan-based Dijkstra.** Each scan checks all $n$ vertices to select the next one. The search can repeat this step $n$ times. Each walkway appears in two adjacency lists, so checking all the neighbors adds only linear work on these graphs. The worst-case running time is $\mathcal{O}(n^2)$.
 
-The heap-based implementation uses a priority queue to efficiently select the next vertex. Its expected complexity with a binary heap is approximately O((V + E) log V), assuming efficient heap updates.
+**MinHeap-based Dijkstra.** Removing the minimum takes $\mathcal{O}(\log n)$ time because the replacement entry moves down at most one branch of the tree. When a shorter route is found, [`insertOrDecrease`](src/min_heap.cpp) scans the heap to find the vertex before moving it up. That lookup can take $\mathcal{O}(n)$ time. Each edge can cause at most one successful update in this undirected graph, so the search makes $\mathcal{O}(n)$ updates on these sparse graphs. This gives the current implementation an upper bound of $\mathcal{O}(n^2)$.
 
-The performance difference becomes more significant as the number of vertices increases.
+The MinHeap took less time at all eight grid sizes even though the two methods have the same upper bound. On the first step of the largest grid, the scan checks 4,096 vertices. The heap contains only the starting vertex. As the search continues, the heap holds only the vertices that have been reached but have yet to be settled. The measured speedup applies to the search itself. The map runs both searches on each request so users can compare them.
 
-The results demonstrate that choosing an appropriate data structure can substantially improve the runtime of an algorithm without changing the underlying shortest-path problem.
+**Space.** The adjacency lists use $\mathcal{O}(n)$ space on these sparse graphs. Both searches use $\mathcal{O}(n)$ additional space for distances, predecessors, visited flags and results. The heap stores at most one entry per vertex, so it stays within the same space bound.
 
 ## 8. Limitations and Future Work
 
-Possible improvements include:
-- Adding a more detailed graphical campus map
-- Displaying routes visually between buildings
-- Using real campus walkway measurements
+The map estimates building entrances and only filters stairs marked in the data. For example, the only mapped connection to Lippitt Hall is a stairway. Choosing **Avoid stairs** removes that connection, so the application cannot find a route there. Verifying entrances and additional paths on campus would make the map more reliable. The current closures are simulated and could be updated using campus construction notices.
+
+The MinHeap already tracks each vertex's index in the `position` array. Using `position[vertex]` directly would make the lookup $\mathcal{O}(1)$ and bring the update cost down to $\mathcal{O}(\log n)$. That would give the heap search a time bound of $\mathcal{O}(n \log n)$ on these sparse graphs. We could then repeat the same benchmark to measure the effect of that change.
 
 ## 9. Conclusion
 
@@ -122,3 +129,12 @@ This project applies graph representation, Dijkstra's algorithm, and a custom bi
 The comparison between scan-based and heap-based Dijkstra demonstrates the impact of data structure selection on algorithm performance.
 
 The benchmark results show that the MinHeap implementation can significantly reduce runtime on larger graphs while still solving the same shortest-path problem.
+
+## 10. AI Usage
+
+An AI assistant generated the prototype, including the map interface, data importer, server, tests and benchmark code. We discarded the generated routing code and switched to Assignment 3's C++ server design so the map could run without Python. The assistant also helped edit the report and plot the benchmark results.
+
+## 11. Contributions
+
+- **Charlie Allenson** implemented both versions of Dijkstra's algorithm and the binary min-heap, and submitted the main report and benchmark results.
+- **Ashtin Horton** directed the map and test setup through AI prompts and requested the switch from Python to the C++ server.

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="904" height="494" viewBox="0 0 904 494" role="img" aria-labelledby="title desc">
+<title id="title">Median Dijkstra search time by grid size</title>
+<desc id="desc">The vertical axis uses a logarithmic scale in microseconds. The MinHeap was faster for every grid. At 4,096 vertices, scan took 457,065 microseconds and MinHeap took 4,619.91 microseconds.</desc>
+<rect width="904" height="494" fill="white"/>
+<g font-family="Segoe UI, Arial, sans-serif" font-size="19" fill="#34465e">
+<text x="19" y="30" font-size="21" font-weight="bold" fill="#142b45">Median search time (µs)</text>
+<text x="712" y="30" text-anchor="end" font-size="18">Logarithmic scale</text>
+<path d="M122 401H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="407" text-anchor="end">10</text>
+<path d="M122 333H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="339" text-anchor="end">100</text>
+<path d="M122 265H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="271" text-anchor="end">1,000</text>
+<path d="M122 197H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="203" text-anchor="end">10,000</text>
+<path d="M122 129H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="135" text-anchor="end">100,000</text>
+<path d="M122 61H712" stroke="#d6dfe9" stroke-width="1.3"/>
+<text x="106" y="67" text-anchor="end">1,000,000</text>
+<path d="M122 401v7" stroke="#74869b" stroke-width="1.5"/>
+<text x="122" y="433" text-anchor="middle">0</text>
+<path d="M269.5 401v7" stroke="#74869b" stroke-width="1.5"/>
+<text x="269.5" y="433" text-anchor="middle">1,024</text>
+<path d="M417 401v7" stroke="#74869b" stroke-width="1.5"/>
+<text x="417" y="433" text-anchor="middle">2,048</text>
+<path d="M564.5 401v7" stroke="#74869b" stroke-width="1.5"/>
+<text x="564.5" y="433" text-anchor="middle">3,072</text>
+<path d="M712 401v7" stroke="#74869b" stroke-width="1.5"/>
+<text x="712" y="433" text-anchor="middle">4,096</text>
+<path d="M122 61V401H712" fill="none" stroke="#8b9bad" stroke-width="1.5"/>
+<text x="417" y="475" text-anchor="middle" font-weight="bold" font-size="21" fill="#142b45">Number of vertices</text>
+<polyline fill="none" stroke="#ac4118" stroke-linejoin="round" stroke-width="4" points="131.219,323.338 158.875,229.548 204.969,187.739 269.500,161.842 352.469,138.045 453.875,118.577 573.719,100.804 712.000,84.121"/>
+<g fill="#ac4118" stroke="white" stroke-width="2">
+<circle cx="131.219" cy="323.338" r="6.3"><title>64 vertices, Scan 138.705 µs</title></circle>
+<circle cx="158.875" cy="229.548" r="6.3"><title>256 vertices, Scan 3,321.62 µs</title></circle>
+<circle cx="204.969" cy="187.739" r="6.3"><title>576 vertices, Scan 13,683.1 µs</title></circle>
+<circle cx="269.500" cy="161.842" r="6.3"><title>1,024 vertices, Scan 32,887.2 µs</title></circle>
+<circle cx="352.469" cy="138.045" r="6.3"><title>1,600 vertices, Scan 73,617 µs</title></circle>
+<circle cx="453.875" cy="118.577" r="6.3"><title>2,304 vertices, Scan 142,326 µs</title></circle>
+<circle cx="573.719" cy="100.804" r="6.3"><title>3,136 vertices, Scan 259,803 µs</title></circle>
+<circle cx="712.000" cy="84.121" r="6.3"><title>4,096 vertices, Scan 457,065 µs</title></circle>
+</g>
+<text x="732" y="81.12" fill="#ac4118" font-size="22" font-weight="bold">Scan</text>
+<text x="732" y="107.12" fill="#ac4118" font-size="20">457,065 µs</text>
+<polyline fill="none" stroke="#174eaa" stroke-linejoin="round" stroke-width="4" points="131.219,360.122 158.875,303.726 204.969,280.882 269.500,268.555 352.469,255.299 453.875,243.948 573.719,232.789 712.000,219.805"/>
+<g fill="#174eaa" stroke="white" stroke-width="2">
+<rect x="125.219" y="354.122" width="12" height="12" rx="1.5"><title>64 vertices, MinHeap 39.916 µs</title></rect>
+<rect x="152.875" y="297.726" width="12" height="12" rx="1.5"><title>256 vertices, MinHeap 269.461 µs</title></rect>
+<rect x="198.969" y="274.882" width="12" height="12" rx="1.5"><title>576 vertices, MinHeap 584.035 µs</title></rect>
+<rect x="263.500" y="262.555" width="12" height="12" rx="1.5"><title>1,024 vertices, MinHeap 886.585 µs</title></rect>
+<rect x="346.469" y="249.299" width="12" height="12" rx="1.5"><title>1,600 vertices, MinHeap 1,388.87 µs</title></rect>
+<rect x="447.875" y="237.948" width="12" height="12" rx="1.5"><title>2,304 vertices, MinHeap 2,039.8 µs</title></rect>
+<rect x="567.719" y="226.789" width="12" height="12" rx="1.5"><title>3,136 vertices, MinHeap 2,976.41 µs</title></rect>
+<rect x="706.000" y="213.805" width="12" height="12" rx="1.5"><title>4,096 vertices, MinHeap 4,619.91 µs</title></rect>
+</g>
+<text x="732" y="216.80" fill="#174eaa" font-size="22" font-weight="bold">MinHeap</text>
+<text x="732" y="242.80" fill="#174eaa" font-size="20">4,619.91 µs</text>
+</g></svg>
